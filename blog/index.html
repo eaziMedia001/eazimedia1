@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eazi Media — Portfolio</title>
+  <style>
+    /* Reset & basics */
+    * { box-sizing: border-box; margin:0; padding:0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial; color:#222; line-height:1.5; background:#f7f8fb; }
+
+    .container { width:90%; max-width:1100px; margin:0 auto; }
+
+    /* Slim navbar */
+    .navbar {
+      position: sticky; top:0; z-index:1000;
+      background:#fff; border-bottom:1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .nav-content {
+      display:flex; align-items:center; justify-content:center;
+      padding:0.45rem 0; gap:1rem;
+    }
+    .brand {
+      display:flex; align-items:center; gap:0.6rem;
+    }
+    .logo-img { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+    .logo-text { font-weight:700; font-size:1.05rem; }
+    .logo-text span { color:#6c63ff; }
+
+    /* main layout */
+    main { padding-bottom: 4rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg,#6c63ff,#a855f7);
+      color:#fff; text-align:center; padding:4.5rem 1rem;
+    }
+    .hero h1 { font-size: clamp(1.6rem, 3.8vw, 2.6rem); margin-bottom:.5rem; }
+    .hero h1 span { color:#ffd700; }
+    .lead { max-width:780px; margin:0.6rem auto 1.2rem; opacity:.95; }
+
+    .btn { display:inline-block; background:#fff; color:#6c63ff; padding:.6rem 1.1rem; border-radius:999px; font-weight:700; text-decoration:none; box-shadow:0 8px 20px rgba(108,99,255,0.12); }
+
+    /* Sections */
+    section { padding:2.75rem 0; scroll-margin-top:82px; } /* offset for sticky header */
+    section h2 { text-align:center; margin-bottom:1rem; font-size:1.5rem; }
+
+    /* Grid & cards */
+    .grid { display:grid; gap:1rem; grid-template-columns:1fr; }
+    @media(min-width:700px) { .grid { grid-template-columns:repeat(2,1fr); } }
+    @media(min-width:1024px) { .grid { grid-template-columns:repeat(3,1fr); } }
+
+    .card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+    /* Contact iframe */
+    .contact iframe { width:100%; height:620px; border-radius:10px; border:0; }
+
+    /* Footer */
+    .footer { background:#3b3333; color:#eee; padding:1rem 0; text-align:center; margin-top:2rem; }
+
+    /* Floating profile button (desktop: icon+text; mobile: circle icon) */
+    .profile-btn {
+      position: fixed; right:20px; bottom:20px;
+      background:#6c63ff; color:#fff; z-index:2000;
+      display:flex; align-items:center; gap:.45rem;
+      padding:.6rem 1.05rem; border-radius:25px; text-decoration:none; font-weight:600;
+      box-shadow: 0 8px 24px rgba(41, 32, 143, 0.2);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .profile-btn:hover { transform:translateY(-4px); background:#5848d6; }
+    .profile-btn svg { width:20px; height:20px; fill: #fff; display:block; }
+
+    @media(max-width:600px){
+      .profile-btn {
+        width:52px; height:52px; border-radius:50%; padding:0; justify-content:center;
+      }
+      .profile-btn .text { display:none; }
+    }
+
+    /* small screens: tighter navbar */
+    @media(max-width:560px){
+      .nav-content { padding:.35rem 0; }
+      .logo-text { font-size:.98rem; }
+      .logo-img { width:48px; height:48px; }
+      .hero { padding:3.2rem 1rem; }
+      .contact iframe { height:520px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR (slim, centered brand) -->
+  <header class="navbar" role="banner">
+    <div class="container nav-content">
+      <div class="brand" aria-label="Eazi Media">
+<img src="eazi media.png" alt="" width="200" height="150">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="container">
+        <h1>Hi, I'm <span>Ezekiel Ayuba</span></h1>
+        <p class="lead">I craft stunning visuals and digital experiences that tell your story and boost your brand.</p>
+        <a class="btn" href="#portfolio">View My Work</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container">
+      <h2>About Me</h2>
+      <p>I'm a passionate graphic designer with expertise in branding, illustration and video editing. I help businesses visually communicate their message with clarity and style.</p>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container">
+      <h2>My Services</h2>
+      <div class="grid">
+        <article class="card"><h3>Branding & Logo</h3><p>Unique identities that stick.</p></article>
+        <article class="card"><h3>Illustration</h3><p>Custom visuals for campaigns, print and web.</p></article>
+        <article class="card"><h3>Video Editing</h3><p>Motion work that communicates and converts.</p></article>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+  <section id="portfolio" class="portfolio container">
+    <h2>Portfolio & Blog</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="september.png" alt="project" />
+        <h3>September Design</h3>
+        <p>driven by an object of gettings right.</p>
+      </div>
+      <div class="card">
+        <img src="october.png" alt="project" />
+        <h3>October Design Project 2</h3>
+        <p>welcome to october.</p>
+      </div>
+      <div class="card">
+        <img src="Welcome to May.png" alt="project" />
+        <h3>May Design Project</h3>
+        <p>welcome to may.</p>
+      </div>
+       <div class="card">
+        <img src="design.png" alt="project" />
+        <h3>Design Project 3</h3>
+        <p>DESIGN, BRAND, GROW.</p>
+      </div>
+       <div class="card">
+        <img src="tuesday.png" alt="project" />
+        <h3>Tuesday Design Project</h3>
+        <p>Start the day bright .</p>
+      </div>
+       <div class="card">
+        <img src="graphic.png" alt="project" />
+        <h3>Graphic Design Project</h3>
+        <p>Let's grow your brand.</p>
+      </div>
+        <div class="card">
+        <img src="tedy.png" alt="project" />
+        <h3>Celebration Design Project</h3>
+        <p>celebrate notable achievements.</p>
+      </div>
+       <div class="card">
+        <img src="mary.png" alt="project" />
+        <h3>Celebration Design Project</h3>
+        <p>plan your big day with us.</p>
+      </div>
+       <div class="card">
+        <img src="joe.png" alt="project" />
+        <h3>Fashion Design Project</h3>
+        <p>grow your business with us.</p>
+      </div>
+       <div class="card">
+        <img src="pj.png" alt="project" />
+        <h3>Eatery Design Project</h3>
+        <p>yummy delicious design.</p>
+      </div>
+       <div class="card">
+        <img src="NKEJAH.png" alt="project" />
+        <h3>Car Sales Design Project</h3>
+        <p>boost your sales with an apealing design.</p>
+      </div>
+       <div class="card">
+        <img src="sk.png" alt="project" />
+        <h3>Registration/Approval Design Project</h3>
+        <p>celebrate notable achievements.</p>
+      </div>
+    </div>
+  </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container contact">
+      <h2>Contact Me</h2>
+      <p>Let's collaborate on your next project.</p>
+      <!-- Replace with your Google Form embed URL -->
+      <iframe src="https://forms.gle/WMTniktdws4fxLQb7" title="Contact form"></iframe>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Eazi Media — All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <!-- Floating Profile Button -->
+  <a class="profile-btn" href="profile-card.html" aria-label="Open profile">
+    <!-- SVG user icon -->
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+    <span class="text">My Profile</span>
+  </a>
+
+  <script>
+    // Smooth-scroll handler that accounts for sticky header for internal anchors
+    (function(){
+      const header = document.querySelector('.navbar');
+      const headerHeight = () => header ? header.offsetHeight : 0;
+
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', function(e){
+          const href = this.getAttribute('href');
+          if (!href || href === '#') return;
+          const id = href.split('#')[1];
+          const target = document.getElementById(id);
+          if (!target) return;
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 8;
+          window.scrollTo({ top, behavior: 'smooth' });
+          try { history.pushState(null, '', '#' + id); } catch(e){}
+        });
+      });
+
+      // If page loads with hash, offset-scroll to it
+      window.addEventListener('load', () => {
+        if (location.hash) {
+          const id = location.hash.replace('#','');
+          const el = document.getElementById(id);
+          if (el) {
+            setTimeout(() => {
+              const top = el.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 8;
+              window.scrollTo({ top, behavior: 'smooth' });
+            }, 80);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
